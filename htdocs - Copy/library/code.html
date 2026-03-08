@@ -1,0 +1,26 @@
+<html>
+<head>
+    <title>Html-Qrcode Demo</title>
+</head>
+<body>
+    <div id="reader" style="width:500px"></div>
+    <div id="reader-results"></div>
+<script src="https://unpkg.com/html5-qrcode@2.2.1/html5-qrcode.min.js"></script>
+<script>
+  var html5QrcodeScanner = new Html5QrcodeScanner(
+    "reader", { fps: 10, qrbox: 250 });
+        var resultContainer = document.getElementById('qr-reader-results');
+function onScanSuccess(decodedText, decodedResult) {
+    // Handle on success condition with the decoded text or result.
+        
+    console.log(`Scan result: ${decodedText}`, decodedResult);
+    document.getElementById('reader-results').innerHTML = decodedText;
+    // ...
+    html5QrcodeScanner.clear();
+    // ^ this will stop the scanner (video feed) and clear the scan area.
+}
+
+html5QrcodeScanner.render(onScanSuccess);
+</script>
+</body>
+</html>
